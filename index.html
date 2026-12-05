@@ -1,252 +1,140 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17594b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Yanında">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#17594b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Yanında">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
 <title>Yanında</title>
 <style>
-:root{--bg:#eef2fb;--card:#fff;--ink:#16213e;--mute:#5b6788;--line:#dde3f3;--navy:#16213e;--blue:#2b4a9a;--sun:#ffc233;--ok:#1f9d63;--bad:#d64545;--tint:#e3eafc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1426;--card:#172041;--ink:#eaf0ff;--mute:#9fabd0;--line:#26315c;--navy:#1a2a5e;--blue:#8fa8ff;--tint:#212d5c;--ok:#4cd197;--bad:#ff8a8a}}
+:root{--bg:#e8f2ee;--card:#fff;--ink:#16302a;--mute:#5c7068;--line:#dbe5e0;--main:#1b6b5a;--tint:#e3f0ec;--ok:#1b8a5a;--bad:#c23b3b;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a17;--card:#18231f;--ink:#e6f0ec;--mute:#9db0a8;--line:#27362f;--main:#5fc3a9;--tint:#1f3a32;--ok:#5fd1a0;--bad:#ff8c8c}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito","Trebuchet MS",system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding-bottom:96px}
-.top{background:var(--navy);color:#fff;padding:20px 18px 28px;border-radius:0 0 28px 28px}
-.top h1{margin:0;font-size:28px;letter-spacing:-.5px}
-.top h1 i{font-style:normal;color:var(--sun)}
-.top p{margin:4px 0 0;opacity:.8;font-size:14px}
-.body{padding:0 16px}
-.card{background:var(--card);border-radius:20px;padding:16px;margin-top:14px;border:1px solid var(--line)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:14px 16px 110px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:44px;height:44px;border-radius:12px}
+.top div{flex:1;line-height:1.2}.top span{display:block;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.lk{border:0;background:none;color:var(--main);font:inherit;font-weight:700;cursor:pointer}
+.hero{margin-top:16px;padding:20px;border-radius:24px;background:linear-gradient(135deg,#17594b,#2f8f7a);color:#fff}
+.hi{font:700 24px/1.25 Georgia,serif}.hs{margin-top:6px;font-size:15px;opacity:.92}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 4px 18px rgba(30,70,60,.09)}
 h2{font-size:18px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sub{color:var(--mute);font-size:14px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.btn{display:block;width:100%;border:0;background:var(--sun);color:#16213e;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-align:center}
-.btn.sm{display:inline-block;width:auto;padding:9px 16px;font-size:14px}
-.btn.out{background:none;border:2px solid var(--blue);color:var(--blue)}
-.big{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:16px;margin-top:12px;font:inherit;cursor:pointer}
-.big b{display:block;font-size:17px}.big span.e{font-size:30px}
 label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
-input[type=text],input[type=number],select{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px;font:inherit}
-.chk{display:flex;gap:10px;align-items:center;padding:10px 0;font-weight:600}
-.chk input{width:22px;height:22px;accent-color:var(--blue)}
-.err{color:var(--bad);font-size:14px;margin-top:8px;font-weight:700}
-.av{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
-.who{display:flex;gap:12px;align-items:center}
-.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin:6px 6px 0 0;background:var(--tint);color:var(--blue)}
-.badge.g{background:#dff5ea;color:#12714a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.g{background:#17402f;color:#6fe0a8}}
-.alert{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff0d6;color:#7a4a00;font-size:14px;font-weight:600}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .alert{background:#3d2f12;color:#ffd990}}
-.alert.g{background:var(--tint);color:var(--blue)}
-.amt{font-weight:800;font-size:18px;white-space:nowrap}
-.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px}
-.seg button{flex:1;border:0;background:none;color:var(--mute);padding:9px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
-.seg button.on{background:var(--blue);color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{color:#0d1426}}
-input[type=range]{width:100%;accent-color:var(--blue);margin-top:8px}
-.sib{padding:12px 0;border-top:1px solid var(--line)}
-.ph{height:100px;border-radius:14px;margin:8px 0;background:linear-gradient(135deg,var(--tint),var(--line));display:grid;place-items:center;color:var(--mute);font-size:13px}
-.line{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
-.line.t{border-top:2px solid var(--line);margin-top:6px;padding-top:10px;font-weight:800}
-.st{font-weight:800;font-size:13px}.st.ok{color:var(--ok)}.st.wait{color:#c98a00}.st.late{color:var(--bad)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav div{display:flex;max-width:520px;margin:0 auto}
-nav button{flex:1;border:0;background:none;color:var(--mute);padding:8px 2px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-nav button i{display:block;font-style:normal;font-size:20px}
-nav button.on{color:var(--blue)}
-.note{font-size:12px;color:var(--mute);text-align:center;margin:18px 16px 0}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-:root{--bg:#f4f6f4;--card:#fff;--ink:#1d2a26;--mute:#5f6f69;--line:#dfe5e1;--navy:#f4f6f4;--blue:#1b6b5a;--sun:#1b6b5a;--tint:#e3f0ec;--ok:#1b8a5a;--bad:#c23b3b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--card:#18231f;--ink:#e6f0ec;--mute:#9db0a8;--line:#27362f;--navy:#101815;--blue:#5fc3a9;--sun:#5fc3a9;--tint:#1f3a32;--ok:#5fd1a0;--bad:#ff8c8c}}
-.top{background:var(--bg);color:var(--ink);border-radius:0;padding:24px 18px 4px}
-.top h1{font:700 32px/1.1 Georgia,"Times New Roman",serif;letter-spacing:0}
-.top h1 i{color:var(--blue)}
-.top p{opacity:1;color:var(--mute);margin-top:6px}
-.card{border-radius:16px;padding:18px}
-.btn{color:#fff;border-radius:12px;font-weight:700}
-.av{color:#fff}
-.big.on{border-color:var(--blue);background:var(--tint)}
-.btn.danger{background:none;border:2px solid var(--bad);color:var(--bad)}
-.ckb{display:flex;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:11px 0;cursor:pointer}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .av{color:#0f1a16}:root:not([data-theme="light"]) .btn.out,:root:not([data-theme="light"]) .btn.danger{color:var(--blue)}:root:not([data-theme="light"]) .btn.danger{color:var(--bad)}}
-body{background:linear-gradient(180deg,#e6f3ee 0,#fdf1ec 100%) fixed}
-.top{background:none}
-main{padding-bottom:116px}
-.card{border:0;border-radius:24px;box-shadow:0 4px 20px rgba(30,70,60,.09);animation:up .3s both}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}}
-.hero{margin-top:18px;padding:22px 20px;border-radius:26px;background:linear-gradient(135deg,#17594b,#2f8f7a);color:#fff;box-shadow:0 10px 26px rgba(23,89,75,.3)}
-.hi{font:700 25px/1.25 Georgia,serif}
-.hs{margin-top:8px;font-size:15px;opacity:.92}
-.btn{background:linear-gradient(135deg,#ff8a65,#ff6a4d);color:#fff;border-radius:999px;box-shadow:0 6px 16px rgba(255,106,77,.35);transition:transform .15s}
+input,select,textarea{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:80px}
+.btn{display:block;width:100%;border:0;background:linear-gradient(135deg,#ff8a65,#ff6a4d);color:#fff;border-radius:999px;padding:14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(255,106,77,.3)}
 .btn:active{transform:scale(.97)}
-.btn.out{background:none;box-shadow:none;border:2px solid var(--blue);color:var(--blue)}
-.btn.danger{background:none;box-shadow:none;border:2px solid var(--bad);color:var(--bad)}
-.card.sel{box-shadow:0 0 0 3px var(--ok),0 4px 20px rgba(30,70,60,.09)}
-.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:6px}
-.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
-nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:0;border-radius:28px;box-shadow:0 10px 32px rgba(20,60,50,.22);padding:0}
-nav div{padding:6px;gap:4px}
-nav button{border-radius:22px;padding:8px 2px;transition:background .2s}
-nav button i{font-size:22px}
-nav button.on{background:var(--tint);color:var(--blue);font-weight:800}
-nav button.on i{transform:scale(1.15)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(180deg,#0f1f1b 0,#1c1620 100%) fixed}:root:not([data-theme="light"]) .hero{background:linear-gradient(135deg,#1f6f5c,#2a8470)}:root:not([data-theme="light"]) .btn{color:#fff}:root:not([data-theme="light"]) .btn.out{color:var(--blue)}:root:not([data-theme="light"]) .btn.danger{color:var(--bad)}:root:not([data-theme="light"]) .card{box-shadow:0 4px 20px rgba(0,0,0,.35)}}
-.top{position:relative}
-.mb{position:absolute;right:16px;top:22px;width:46px;height:46px;border-radius:14px;border:0;background:var(--card);color:var(--ink);font-size:24px;box-shadow:0 4px 14px rgba(30,70,60,.15);cursor:pointer}
-.drw{position:fixed;inset:0;background:rgba(10,20,18,.45);z-index:50;display:flex;justify-content:flex-end}
-.sheet{width:80%;max-width:330px;height:100%;background:var(--card);padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px;overflow:auto}
+.btn.out{background:none;box-shadow:none;border:2px solid var(--main);color:var(--main)}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);padding:10px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--main);color:#fff}
+.err{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fde8e8;color:#8f2222;font-weight:600}
+.ok{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--tint);color:var(--main);font-weight:600}
+.bd{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin:6px 6px 0 0}
+.bd.g{background:#dff5ea;color:#12714a}.bd.w{background:#fff0d6;color:#7a4a00}
+.ln{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:28px;box-shadow:0 10px 32px rgba(20,60,50,.22)}
+nav div{display:flex;max-width:520px;margin:0 auto;padding:6px;gap:4px}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:8px 2px;border-radius:22px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:22px}
+nav button.on{background:var(--tint);color:var(--main)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff6a4d;outline-offset:2px}
 </style></head><body>
-<main><div class="top" id="top"></div><div class="body" id="v"></div>
-<p class="note">Prototip: isimler ve veriler örnektir, gerçek ödeme alınmaz.</p></main>
-<nav id="nav" hidden><div id="nb"></div></nav>
+<main id="app"></main>
 <script>
-var V=[{id:0,n:"Elif Y.",job:"Hemşirelik öğrencisi, 22",r:4.9,h:150,t:"Hafta içi öğleden sonra",b:["Kimlik","Sabıka kaydı","Referans"]},
-{id:1,n:"Hatice K.",job:"Emekli hemşire, 58",r:4.8,h:180,t:"Hafta içi sabah",b:["Kimlik","Sabıka kaydı","İlkyardım"]},
-{id:2,n:"Murat A.",job:"Sosyal hizmet öğrencisi, 24",r:4.6,h:140,t:"Hafta sonu",b:["Kimlik"]}];
-var PK=[{n:"Temel",k:2,d:"Ayda 2 ziyaret"},{n:"Standart",k:4,d:"Ayda 4 ziyaret"},{n:"Tam",k:8,d:"Ayda 8 ziyaret"}];
-var S={step:"welcome",tab:"bul",fam:null,vis:null,asked:{},only:false,pk:1,mode:"esit",err:"",note:"",me:null,vc:0,days:[1,3],pl:"",pm:"",daily:false,hr:2,cn:null,nx:'app',ph:'',cat:'Güven',menu:false,sm:0,code:'',cerr:'',gt:0,sk:0,skerr:'',rq:0,kd:0,em:0,ok:0,rt:0,nt:['Sevdiği: mercimek çorbası','İlaçlar sabah 08:00 ve akşam 20:00'],gd:[],msg:[],ex:[],rf:0,ab:false,bk:false,hc:false,hv:[],io:null,ck:[0,0,0,0],sus:false,ev:"",
-sibs:[{n:"Ayşe (sen)",pct:34,paid:"ok"},{n:"Mehmet",pct:33,paid:"wait"},{n:"Zeynep",pct:33,paid:"late"}]};
-var $=function(i){return document.getElementById(i)},tl=function(n){return n.toLocaleString("tr-TR")+" TL"};
-var g=function(i){var e=$(i);return e?e.value.trim():""};
-function visits(){return S.daily?30:(S.vc||PK[S.pk].k)}
-function cost(){var v=V[S.vis],t=v.h*S.hr*visits();return{v:Math.round(t),f:Math.round(t*.25)}}
-function eq(){var n=S.sibs.length,b=Math.floor(100/n),r=100-b*n;S.sibs.forEach(function(s,i){s.pct=b+(i<r?1:0)})}
-function hdr(t,s){$("top").innerHTML='<h1>Yanında<i>.</i></h1><p>'+(s||t)+'</p>'}
-function render(){
- var a=S.step,h="";$("nav").hidden=a!="app";
- if(a=="welcome"){hdr("","Şehir dışındaki ebeveynine güvenilir göz kulak");
-  h='<div class="card"><h2>Hoş geldin, kim olarak devam ediyorsun?</h2><button class="big" data-a="go" data-v="kf"><span class="e">👨‍👩‍👧</span><div><b>Ailem için ziyaretçi arıyorum</b><span class="sub">Anne/babam başka şehirde</span></div></button><button class="big" data-a="go" data-v="kv"><span class="e">🤝</span><div><b>Ziyaretçi olarak çalışmak istiyorum</b><span class="sub">Kendi saatlerimi ben seçerim</span></div></button></div>'}
- else if(a=="kf"){hdr("","Aile hesabı oluştur");
-  h='<div class="card"><label>Adın</label><input type="text" id="f1" placeholder="Ayşe"><label>Telefon</label><input type="text" id="f2" placeholder="05xx xxx xx xx"><label>Ebeveynin adı</label><input type="text" id="f3" placeholder="Fatma Hanım"><label>Ebeveynin yaşadığı şehir</label><input type="text" id="f4" placeholder="Sivas">'+(S.err?'<p class="err">'+S.err+'</p>':'')+'<div style="margin-top:16px"><button class="btn" data-a="sf">Hesabı oluştur</button></div><div style="margin-top:8px"><button class="btn out" data-a="go" data-v="welcome">Geri</button></div></div>'}
- else if(a=="kv"){hdr("","Ziyaretçi profili oluştur");
-  h='<div class="card"><label>Adın</label><input type="text" id="v1" placeholder="Elif Y."><label>Şehir</label><input type="text" id="v2" placeholder="Sivas"><label>Telefon</label><input type="text" id="v5" placeholder="05xx xxx xx xx"><label>Saatlik ücretin (TL)</label><input type="number" id="v3" placeholder="150" inputmode="numeric"><label>Ne zaman müsaitsin?</label><select id="v4"><option>Hafta içi sabah</option><option>Hafta içi öğleden sonra</option><option>Hafta sonu</option></select><h2 style="margin-top:18px">Güven rozetleri</h2><p class="sub">Zorunlu değil. Rozetli profiller ailelere daha çok görünür.</p><div class="chk"><input type="checkbox" id="c1">Kimlik doğrulaması</div><div class="chk"><input type="checkbox" id="c2">Sabıka kaydı yükle</div><div class="chk"><input type="checkbox" id="c3">Referans ekle</div>'+(S.err?'<p class="err">'+S.err+'</p>':'')+'<div style="margin-top:12px"><button class="btn" data-a="sv">Profili yayınla</button></div><div style="margin-top:8px"><button class="btn out" data-a="go" data-v="welcome">Geri</button></div></div>'}
- else if(a=="sms"){hdr("","Telefonunu doğrula");h='<div class="card"><h2>Numarana kod gönderdik</h2><p class="sub">'+S.ph.replace(/[^0-9+ ]/g,"")+' numarasına 4 haneli kod gönderildi. Hesabı açmak için kodu gir.</p><div class="alert g" style="margin-top:10px">Prototipte gerçek SMS gitmez. Örnek kod: <b>'+S.code+'</b></div><label>Kod</label><input type="text" id="sc" inputmode="numeric" placeholder="4 haneli kod">'+(S.cerr?'<p class="err">'+S.cerr+'</p>':'')+'<div style="margin-top:14px"><button class="btn" data-a="smo">Doğrula ve devam et</button></div><div style="margin-top:8px"><button class="btn out" data-a="smn">Kodu yeniden gönder</button></div></div>'}
- else if(a=="vdone"){var m=S.me;hdr("","Profilin yayında");
-  h='<div class="card"><h2>Aileler seni böyle görecek</h2><div class="who"><div class="av">'+m.n[0]+'</div><div><b>'+m.n+'</b><div class="sub">'+m.city+' · '+m.t+'</div></div></div><div class="amt" style="margin-top:8px">'+tl(m.h)+' / saat</div><div>'+m.b.map(function(x){return '<span class="badge g">✓ '+x+'</span>'}).join("")+'</div>'+(m.b.indexOf("Sabıka kaydı")<0?'<div class="alert">Sabıka kaydı eklemedin. Ailelere “doğrulanmadı” uyarısı gösterilir, çoğu aile filtreleyip seni görmez.</div>':'')+'</div><div class="card"><h2>Gelen talep</h2><p>Ayşe, Sivas’taki annesi Fatma Hanım için haftada 1 ziyaret istiyor.</p><p class="sub">Ödeme Yanında’ya yapılır, ziyaret raporun onaylanınca sana aktarılır.</p><div class="row" style="margin-top:12px"><button class="btn sm">Kabul et</button><button class="btn sm out">Reddet</button></div></div><div class="card"><button class="btn out" data-a="go" data-v="welcome">Başa dön</button></div>'}
- else{hdr("","");$("top").innerHTML+='<div class="hero"><div class="hi">Fatma Hanım bugün nasıl?</div><div class="hs">'+huzur()+'</div></div><button class="mb" data-a="mn" aria-label="Menü">☰</button>'+(S.menu?mn():'');
-  h=S.tab=="bul"?bul():S.tab=="aile"?aile():S.tab=="akis"?akis():S.tab=="daha"?daha():S.tab=="olay"?olay():S.tab=="olayd"?olayd():ode()}
- $("v").innerHTML=h;
- $("nb").innerHTML=[["bul","🔎","Bul"],["aile","👨‍👩‍👧","Aile"],["akis","📋","Akış"],["ode","💳","Ödeme"]].map(function(t){return '<button class="'+(S.tab==t[0]?"on":"")+'" data-a="tab" data-v="'+t[0]+'"><i>'+t[1]+'</i>'+t[2]+'</button>'}).join("");
-}
-function bul(){
- var h='<div class="card"><div class="row"><b>Sadece sabıka kaydı doğrulananlar</b><input type="checkbox" data-a="only" '+(S.only?"checked":"")+' style="width:24px;height:24px;accent-color:var(--blue)"></div></div>';
- V.filter(function(v){return !S.only||v.b.indexOf("Sabıka kaydı")>=0}).forEach(function(v){
-  var sb=v.b.indexOf("Sabıka kaydı")>=0,st=S.vis===v.id?"sel":S.asked[v.id]||"";
-  h+='<div class="card'+(st=="sel"?" sel":"")+'"><div class="who"><div class="av">'+v.n[0]+'</div><div><b>'+v.n+'</b><div class="sub">'+v.job+'</div></div></div><div class="row" style="margin-top:8px"><span class="sub">⭐ '+v.r+' · '+v.t+'</span><span class="amt">'+tl(v.h)+'/sa</span></div><div>'+v.b.map(function(x){return '<span class="badge g">✓ '+x+'</span>'}).join("")+'</div>'+(sb?'':'<div class="alert">Sabıka kaydı doğrulanmadı. Seçmeden önce kendin istemeni öneririz.</div>')+'<div style="margin-top:12px">'+
-  (st=="sel"?'<div class="alert g">✓ Ziyaretçin bu kişi</div>':st=="ok"?'<button class="btn" data-a="pick" data-v="'+v.id+'">Kabul etti, ziyaretçim olsun</button>':st=="w"?'<div class="alert g">Talep gönderildi, yanıt bekleniyor…</div>':'<button class="btn" data-a="ask" data-v="'+v.id+'">Tanışma talebi gönder</button>')+'</div></div>'});
+const URL_='https://jhedhfodsmawgadmeccm.supabase.co',KEY='sb_publishable_0G0DYskGZZKV008eKBsULg_N4li9Umj';
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const dt=x=>x?new Date(x).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+const LBL={requested:'Yanıt bekliyor',accepted:'Kabul etti',declined:'Reddetti',ended:'Bitti',suspended:'Askıya alındı'};
+const TR={'Invalid login credentials':'E-posta ya da şifre yanlış.','User already registered':'Bu e-posta zaten kayıtlı, giriş yap.','Email not confirmed':'E-postanı onaylaman gerekiyor.','Email rate limit exceeded':'Çok fazla deneme, biraz bekle.'};
+const tr=m=>{for(const k in TR)if(String(m).includes(k))return TR[k];return m};
+let SES=null;try{SES=JSON.parse(localStorage.getItem('yn_sess')||'null')}catch(e){}
+const saveS=s=>{SES=s;try{s?localStorage.setItem('yn_sess',JSON.stringify(s)):localStorage.removeItem('yn_sess')}catch(e){}};
+const setSess=j=>saveS({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+j.expires_in,uid:j.user.id,email:j.user.email});
+async function raw(path,opt={},auth=true){
+ const h=Object.assign({apikey:KEY,'Content-Type':'application/json'},opt.headers||{});
+ if(auth&&SES)h.Authorization='Bearer '+SES.access_token;
+ const r=await fetch(URL_+path,Object.assign({},opt,{headers:h}));
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok)throw new Error(tr((j&&(j.msg||j.message||j.error_description||j.error))||'Hata '+r.status));
+ return j}
+async function refresh(){if(!SES||SES.expires_at-Date.now()/1000>60)return;
+ try{setSess(await raw('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:SES.refresh_token})},false))}catch(e){saveS(null)}}
+const api=async(p,o={})=>{await refresh();return raw('/rest/v1/'+p,Object.assign({},o,{headers:Object.assign({Prefer:'return=representation'},o.headers||{})}))};
+const MIN={headers:{Prefer:'return=minimal'}};
+const post=(t,b)=>api(t,Object.assign({method:'POST',body:JSON.stringify(b)},MIN));
+const S={view:'load',mode:'giris',role:null,tab:null,err:'',msg:'',me:null,fam:null,dir:[],asg:[],visits:[]};
+async function load(){
+ if(!SES){S.view='auth';return draw()}
+ try{
+  const p=await api('profiles?id=eq.'+SES.uid+'&select=*');S.me=p[0]||null;
+  if(!S.me){S.view='onb';return draw()}
+  S.view=S.me.role;if(!S.tab)S.tab=S.view=='family'?'bul':'gelen';
+  if(S.view=='family'){
+   const f=await api('family_members?user_id=eq.'+SES.uid+'&select=family_id,families(parent_name,city)');S.fam=f[0]||null;
+   S.dir=await api('visitor_directory?select=*');
+   S.asg=S.fam?await api('assignments?family_id=eq.'+S.fam.family_id+'&select=*&order=created_at.desc'):[];
+  }else S.asg=await api('assignments?visitor_id=eq.'+SES.uid+'&select=*,families(parent_name,city)&order=created_at.desc');
+  const ids=S.asg.filter(a=>a.status=='accepted').map(a=>a.id);
+  S.visits=ids.length?await api('visits?assignment_id=in.('+ids.join(',')+')&select=*&order=created_at.desc'):[];
+ }catch(e){S.err=e.message;if(!SES){S.view='auth'}}
+ draw()}
+const vAuth=()=>`<div class='card'><div class='seg'><button class='${S.mode=='giris'?'on':''}' data-a='mod' data-v='giris'>Giriş yap</button><button class='${S.mode=='kayit'?'on':''}' data-a='mod' data-v='kayit'>Hesap aç</button></div><label>E-posta</label><input id='em' type='email' autocomplete='email'><label>Şifre (en az 6 karakter)</label><input id='pw' type='password' autocomplete='${S.mode=='giris'?'current-password':'new-password'}'><div style='margin-top:16px'><button class='btn' data-a='auth'>${S.mode=='giris'?'Giriş yap':'Hesap aç'}</button></div><p class='sub' style='margin-top:12px'>Şimdilik e-posta ile giriş var. Telefonla SMS girişi sonra eklenecek.</p></div>`;
+const vOnb=()=>`<div class='card'><h2>Seni tanıyalım</h2><div class='seg'><button class='${S.role=='family'?'on':''}' data-a='rol' data-v='family'>Aileyim</button><button class='${S.role=='visitor'?'on':''}' data-a='rol' data-v='visitor'>Ziyaretçiyim</button></div>${S.role?`<label>Adın soyadın</label><input id='n'><label>Telefon</label><input id='p' type='tel' placeholder='05xx xxx xx xx'><label>Yaşadığın şehir</label><input id='c'>`+(S.role=='family'?`<label>Ebeveynin adı</label><input id='pn' placeholder='Fatma Hanım'><label>Ebeveynin yaşadığı şehir</label><input id='pc'>`:`<label>Saatlik ücret (TL)</label><input id='r' type='number' inputmode='numeric'><label>Ne zaman müsaitsin?</label><select id='av'><option>Hafta içi sabah</option><option>Hafta içi öğleden sonra</option><option>Hafta sonu</option></select><label>Kendini kısaca tanıt</label><input id='b'>`)+`<div style='margin-top:16px'><button class='btn' data-a='onb'>Kaydet ve devam et</button></div>`:`<p class='sub' style='margin-top:12px'>Önce rolünü seç.</p>`}</div>`;
+const nm=id=>esc((S.dir.find(d=>d.user_id==id)||{}).display_name||'Ziyaretçi');
+const vl=aid=>S.visits.filter(x=>x.assignment_id==aid).map(x=>`<div class='ln'>${dt(x.check_in_at)} → ${x.check_out_at?dt(x.check_out_at):'devam ediyor'}${x.report_text?`<div class='sub'>${esc(x.report_text)}</div>`:''}</div>`).join('')||`<p class='sub'>Henüz ziyaret yok.</p>`;
+function vFam(){
+ if(!S.fam)return `<div class='card'>Aile kaydın bulunamadı. Çıkış yapıp tekrar dene.</div>`;
+ const pn=esc((S.fam.families||{}).parent_name||'');
+ let h=`<div class='hero'><div class='hi'>${pn} bugün nasıl?</div><div class='hs'>${S.asg.some(a=>a.status=='accepted')?'Ziyaretçin yanında, raporlar Taleplerim sekmesinde.':'Ona göz kulak olacak birini birlikte bulalım.'}</div></div>`;
+ if(S.tab=='bul')h+=S.dir.length?S.dir.map(d=>{const a=S.asg.find(x=>x.visitor_id==d.user_id&&x.status!='declined');
+  return `<div class='card'><div class='row'><b>${esc(d.display_name)}</b><b>${d.hourly_rate} TL/sa</b></div><div class='sub'>${esc(d.city||'')} · ${esc(d.availability||'')}</div>${d.bio?`<p>${esc(d.bio)}</p>`:''}<div>${d.id_verified?`<span class='bd g'>✓ Kimlik</span>`:''}${d.record_verified?`<span class='bd g'>✓ Sabıka kaydı</span>`:`<span class='bd w'>Sabıka kaydı doğrulanmadı</span>`}</div><div style='margin-top:12px'>${a?`<div class='ok'>Talep: ${LBL[a.status]}</div>`:`<button class='btn' data-a='ask' data-v='${d.user_id}'>Talep gönder</button>`}</div></div>`}).join(''):`<div class='card'>Henüz kayıtlı ziyaretçi yok.</div>`;
+ else h+=S.asg.length?S.asg.map(a=>`<div class='card'><div class='row'><b>${nm(a.visitor_id)}</b><span class='sub'>${LBL[a.status]}</span></div>${a.status=='accepted'?vl(a.id):''}</div>`).join(''):`<div class='card'>Henüz talebin yok.</div>`;
  return h}
-function aile(){
- var h='<div class="card"><h2>Paket</h2><div class="seg">'+PK.map(function(k,i){return '<button class="'+(i==S.pk?"on":"")+'" data-a="pk" data-v="'+i+'">'+k.n+'</button>'}).join("")+'</div><p class="sub" style="margin-top:8px">Ayda '+visits()+' ziyaret, ziyaret başı '+(S.hr<1?'30 dk':S.hr+' saat')+'</p></div>';
- if(S.vis===null)return h+'<div class="alert">Önce “Ziyaretçi bul” sekmesinden bir ziyaretçi seç, fiyat ona göre hesaplanır.</div>';
- var c=cost(),T=c.v+c.f,tot=S.sibs.reduce(function(a,b){return a+b.pct},0);
- h+=plan()+'<div class="card"><h2>Masrafı kardeşler paylaşsın</h2><p class="sub" style="margin-bottom:10px">Aylık toplam '+tl(T)+'</p><div class="seg"><button data-a="m" data-v="esit" class="'+(S.mode=="esit"?"on":"")+'">Eşit böl</button><button data-a="m" data-v="ozel" class="'+(S.mode=="ozel"?"on":"")+'">Özel oran</button></div>';
- S.sibs.forEach(function(s,i){h+='<div class="sib"><div class="row"><div class="who"><div class="av">'+s.n[0]+'</div><div><b>'+s.n+'</b><div class="sub">%'+s.pct+'</div></div></div><div class="amt">'+tl(Math.round(T*s.pct/100))+'</div></div>'+(S.mode=="ozel"?'<input type="range" min="0" max="100" value="'+s.pct+'" data-r="'+i+'" aria-label="'+s.n+' payı">':'')+'</div>'});
- h+=tot==100?'<div class="alert g">Toplam %100. Her kardeşe kendi payı kadar ayrı ödeme linki gider.</div>':'<div class="alert">Toplam şu an %'+tot+'. Oranların toplamı %100 olmalı.</div>';
- return h+'<label>Kardeş davet et</label><div class="row"><input type="text" id="inv" placeholder="Kardeşin adı"><button class="btn sm" data-a="add">Ekle</button></div></div>'}
-function akis(){
- if(S.vis===null)return '<div class="card"><h2>Henüz ziyaret yok</h2><p class="sub">Ziyaretçi seçtiğinde raporlar burada görünür.</p><div style="margin-top:12px"><button class="btn" data-a="tab" data-v="bul">Ziyaretçi bul</button></div></div>';
- var n=V[S.vis].n,h=sus()+trk()+chk()+'<div class="card"><h2>Ziyaret raporları</h2>';
- [["Bu hafta · Salı","Çay içtik, tansiyon aleti çalışıyor, ilaç kutusu dolu.","Ev temiz, yiyecek yeterli."],["Geçen hafta · Salı","Bahçede oturuyorduk. Yumurta bitmişti, aldım.","Market fişi eklendi."]].forEach(function(p,i){h+='<div class="sib"><div class="row"><b>'+p[0]+'</b><span class="badge">'+n+'</span></div><div class="ph">Ziyaret fotoğrafı</div><p>'+p[1]+'</p><p class="sub">'+p[2]+'</p></div>'});
- h+='</div><div class="card"><h2>Ziyaretçiye not bırak</h2><input type="text" id="nt" placeholder="Örn: Bu hafta ilaç kutusuna bak"><div style="margin-top:10px"><button class="btn" data-a="note">Notu gönder</button></div>'+(S.note?'<div class="alert g">Gönderildi: “'+S.note.replace(/</g,"&lt;")+'”</div>':'')+'</div>';
+function vVis(){
+ let h=`<div class='hero'><div class='hi'>Merhaba ${esc((S.me.full_name||'').split(' ')[0])}</div><div class='hs'>${S.asg.filter(a=>a.status=='requested').length} bekleyen talep var.</div></div>`;
+ const fx=a=>a.families||{};
+ if(S.tab=='gelen'){const r=S.asg.filter(a=>a.status=='requested');
+  h+=r.length?r.map(a=>`<div class='card'><b>${esc(fx(a).parent_name||'Aile')}</b><div class='sub'>${esc(fx(a).city||'')} · ${a.daily?'her gün':a.visits_per_month+' ziyaret/ay'}, ${a.hours<1?'30 dk':a.hours+' saat'}</div><div class='row' style='margin-top:12px'><button class='btn' data-a='kab' data-v='${a.id}'>Kabul et</button><button class='btn out' data-a='red' data-v='${a.id}'>Reddet</button></div></div>`).join(''):`<div class='card'>Bekleyen talep yok.</div>`}
+ else{const ac=S.asg.filter(a=>a.status=='accepted');
+  h+=ac.length?ac.map(a=>{const op=S.visits.find(x=>x.assignment_id==a.id&&!x.check_out_at);
+   return `<div class='card'><b>${esc(fx(a).parent_name||'Aile')}</b><div class='sub'>${esc(fx(a).city||'')}</div>${op?`<div class='ok'>Giriş: ${dt(op.check_in_at)}</div><label>Ziyaret raporu</label><textarea id='rp'></textarea><div style='margin-top:12px'><button class='btn' data-a='cikis' data-v='${op.id}'>Çıkış yap ve raporu gönder</button></div>`:`<div style='margin-top:12px'><button class='btn' data-a='giris' data-v='${a.id}'>Ziyarete giriş yap</button></div>`}${vl(a.id)}</div>`}).join(''):`<div class='card'>Henüz kabul ettiğin aile yok.</div>`}
  return h}
-function mn(){return `<div class='drw' data-a='mx'><div class='sheet'><h2>Daha fazla</h2><p class='sub' style='margin-bottom:8px'>Verilerin ${DBR?'claude.ai hesabında ve bu cihazda':'yalnızca bu cihazda'} saklanır.</p>${[['Doğrulama','🛡️'],['Güven','🚨'],['Duygusal bağ','💛'],['Hizmeti büyüt','📈'],['Hizmeti sağlam tut','🧰']].map(x=>`<button class='big${S.cat==x[0]&&S.tab=='daha'?' on':''}' data-a='cat' data-v='${x[0]}'><span class='e'>${x[1]}</span><div><b>${x[0]}</b></div></button>`).join('')}<div style='margin-top:18px'><button class='btn danger sm' data-a='rs'>Verilerimi sil, baştan başla</button></div></div></div>`}
-function dogr(){const c=S.vis===null?null:V[S.vis],has=c&&c.b.indexOf('Sabıka kaydı')>=0;const C=(t,b)=>`<div class='card'><h2>${t}</h2>${b}</div>`,P=t=>`<p class='sub' style='margin-bottom:8px'>${t}</p>`;const ph=(S.fam.phone||'').replace(/[^0-9+ ]/g,'');return `<h2 style='margin:22px 4px 0'>Doğrulama</h2>`+(S.gt?`<div class='alert' style='margin-top:14px'>Tanışma talebi göndermek için önce telefonunu doğrula.</div>`:'')+C('Telefon doğrulama (SMS)',S.sm==2?`<div class='alert g'>✓ ${ph} doğrulandı.</div><div style='margin-top:10px'><button class='btn out sm' data-a='smr'>Numarayı değiştir</button></div>`:S.sm==1?P('Numarana 4 haneli kod gönderildi.')+`<div class='alert g'>Prototipte gerçek SMS gitmez. Örnek kod: <b>${S.code}</b></div><input type='text' id='sc' placeholder='Kod' inputmode='numeric' style='margin-top:10px'>${S.cerr?`<p class='err'>${S.cerr}</p>`:''}<div style='margin-top:10px'><button class='btn' data-a='smv'>Doğrula</button></div>`:P('Hesabını ve talepleri güvene almak için numaranı doğrula.')+`<input type='text' id='sp' value='${ph}' inputmode='tel'>${S.cerr?`<p class='err'>${S.cerr}</p>`:''}<div style='margin-top:10px'><button class='btn' data-a='smg'>Kod gönder</button></div>`)+C('Sabıka kaydı doğrulama (ziyaretçi)',P('Ziyaretçi e-Devlet’ten aldığı barkodlu adli sicil belgesinin barkod numarasını girer. Belgenin kendisi saklanmaz, sadece “doğrulandı” bilgisi ve tarih tutulur.')+(S.sk==2?`<div class='alert g'>✓ Belge doğrulandı (örnek). Profilde “Sabıka kaydı” rozeti çıkar, 3 ay sonra yenilenmesi istenir (öneri).</div>`:S.sk==1?`<div class='alert g'>Belge kontrol ediliyor…</div>`:`<input type='text' id='bc' placeholder='Barkod numarası'>${S.skerr?`<p class='err'>${S.skerr}</p>`:''}<div style='margin-top:10px'><button class='btn' data-a='skb'>Doğrula (örnek)</button></div>`))+C('Seçtiğin ziyaretçinin durumu',c?`<div class='who'><div class='av'>${c.n[0]}</div><div><b>${c.n}</b></div></div>`+(has?`<div class='alert g'>✓ Sabıka kaydı doğrulandı.</div>`:`<div class='alert'>Sabıka kaydı doğrulanmadı.</div><div style='margin-top:10px'>${S.rq?`<div class='alert g'>Belge isteği gönderildi.</div>`:`<button class='btn sm' data-a='skr'>Belge iste</button>`}</div>`):P('Önce ziyaretçi seç.'))+C('Kimlik doğrulama',P('Ziyaretçi kimlik ve selfie yükleyerek “Kimlik” rozetini alır.')+`<button class='btn ${S.kd?'':'out'} sm' data-a='kmd'>${S.kd?'✓ Doğrulandı (örnek)':'Kimlik + selfie yükle (örnek)'}</button>`)}
-function daha(){if(S.cat=='Doğrulama')return dogr();const s=daha0().split(`<p style='margin:22px 4px 0;font-weight:800;color:var(--blue)'>`).filter(x=>x.indexOf(S.cat)===0)[0]||'';return `<h2 style='margin:22px 4px 0'>${S.cat}</h2>`+s.replace(/^[^<]*<\/p>/,'')}
-function daha0(){const G=[['Annenin doğum günü','14 Mart'],['Bayram','bayramdan önce'],['Evlilik yıldönümü','2 Mayıs']],X=[['Market alışverişi',150],['Eczane',100],['Doktora eşlik',400]];const c=S.vis===null?null:cost(),T=c?c.v+c.f:0,e=s=>String(s).replace(/</g,'&lt;');const H=t=>`<p style='margin:22px 4px 0;font-weight:800;color:var(--blue)'>${t}</p>`;const C=(t,b)=>`<div class='card'><h2>${t}</h2>${b}</div>`;const B=(a,v,t,k)=>`<button class='btn ${k||'out'} sm' data-a='${a}'${v===undefined?'':` data-v='${v}'`}>${t}</button>`;const P=t=>`<p class='sub' style='margin-bottom:8px'>${t}</p>`;const bk=c?V.filter(x=>x.id!==S.vis&&x.b.indexOf('Sabıka kaydı')>=0)[0]:null;const ex=S.ex.reduce((a,i)=>a+X[i][1],0);return H('Güven')+C('Acil durum düğmesi',P('Yaşlıya verilen basit düğme ya da numara. Basınca aileye ve ziyaretçiye anında haber gider.')+(S.em?`<div class='alert'>🚨 Acil çağrı gönderildi: aile ve ziyaretçi bilgilendirildi. Ciddi durumda 112’yi ara.</div>`:'')+`<div style='margin-top:10px'>${B('em',undefined,S.em?'Sıfırla':'Yaşlı basar (örnek)',S.em?'out':'danger')}</div>`)+C('Bugün iyiyim',P('Yaşlı günde bir kez tek dokunuşla ya da telefon aramasıyla haber verir.')+(S.ok?`<div class='alert g'>✓ Bugün ${hm(S.ok)} saatinde “iyiyim” dedi.</div>`:`<div class='alert'>Henüz “iyiyim” demedi. Akşama kadar demezse sana bildirim gider.</div>`)+`<div style='margin-top:10px'>${B('ok',undefined,S.ok?'Sıfırla':'İyiyim de (yaşlı tarafı, örnek)')}</div>`)+C('Ziyaretçiyi değerlendir',[1,2,3,4,5].map(i=>`<button class='ckb' data-a='rt' data-v='${i}' style='width:auto;border:0;font-size:32px;padding:0 4px;color:var(--ok)' aria-label='${i} yıldız'>${i<=S.rt?'★':'☆'}</button>`).join('')+(S.rt?P(S.rt<=2?'Düşük puan, ziyaretçiyi listede geriye iter.':'Yüksek puan, ziyaretçiyi listede öne çıkarır.'):''))+H('Duygusal bağ')+C('Yaşlıya özel not defteri',P('Sevdikleri, ilaç saatleri, alışkanlıklar. Ziyaretçi değişirse yeni gelen okur.')+S.nt.map(t=>`<div class='line'><span>📝 ${e(t)}</span></div>`).join('')+`<input type='text' id='nn' placeholder='Yeni not' style='margin-top:8px'><div style='margin-top:10px'>${B('nts',undefined,'Not ekle','p')}</div>`)+C('Özel günler',G.map((g,i)=>`<div class='row' style='padding:6px 0'><span>${g[0]}<br><span class='sub'>${g[1]}</span></span>${B('gd',i,S.gd.indexOf(i)>=0?'✓ Hatırlatılacak':'Hatırlat')}</div>`).join('')+P('Hatırlatmayla birlikte çiçek ya da pasta önerisi gelir.'))+C('Ziyaretçiye mesaj bırak',P('Çocuk ya da torundan mesaj. Ziyaretçi bir sonraki ziyarette okur ya da dinletir. Prototipte yazılı, sesli kayıt sonra eklenir.')+S.msg.map(t=>`<div class='line'><span>💌 ${e(t)}</span></div>`).join('')+`<input type='text' id='mm' placeholder='Örn: Torunun seni çok özledi' style='margin-top:8px'><div style='margin-top:10px'>${B('ms',undefined,'Mesajı bırak','p')}</div>`)+H('Hizmeti büyüt')+C('Ek hizmetler',P('Ziyaret başına ek ücretle seçilir.')+X.map((x,i)=>`<div class='row' style='padding:6px 0'><span>${x[0]}<br><span class='sub'>+${tl(x[1])}</span></span>${B('ex',i,S.ex.indexOf(i)>=0?'✓ Eklendi':'Ekle')}</div>`).join('')+(ex?`<div class='line t'><span>Ziyaret başı ek</span><span>${tl(ex)}</span></div>`:''))+C('Aile davet et',P('Getirdiğin aile ilk ay %20 indirim kazanır, sen de bir sonraki ay %20 (öneri, kesin değil).')+`<div class='line'><b>DAVET-4821</b>${B('rf',undefined,S.rf?'✓ Kopyalandı':'Linki kopyala')}</div>`)+C('Yurtdışı modu',P('Başka ülkede yaşayan çocuklar için saat dilimi ve euro gösterimi.')+B('ab',undefined,S.ab?'Açık':'Kapalı',S.ab?'p':'')+(S.ab?(c?`<div class='alert g' style='margin-top:10px'>Aylık yaklaşık ${Math.round(T/45)} € (örnek kur: 1 € = 45 TL). Bildirimler Avrupa saatine göre gelir.</div>`:`<div class='alert' style='margin-top:10px'>Önce ziyaretçi seç, fiyat ona göre hesaplanır.</div>`):''))+H('Hizmeti sağlam tut')+C('Yedek ziyaretçi',c?P('Biri gelemezse sistem otomatik yedek önerir. Yedek: <b>'+bk.n+'</b>')+(S.bk?`<div class='alert g'>${bk.n} bu haftaki ziyareti üstlendi, aile bilgilendirildi.</div>`:'')+`<div style='margin-top:10px'>${B('bk',undefined,S.bk?'Sıfırla':'Ziyaretçi hasta (örnek)')}</div>`:P('Önce ziyaretçi seç.'))+C('Sağlık notu paylaşımı',P('Yaşlının izniyle tansiyon, şeker gibi değerleri ziyaretçi girer, aile görür. Prototipte örnek veri; gerçek sağlık verisi çok hassastır.')+`<div class='row'><b>Yaşlı onay verdi</b>${B('hc',undefined,S.hc?'✓ Evet':'Hayır',S.hc?'p':'')}</div>`+(S.hc?`<input type='text' id='hh' placeholder='Tansiyon, örn 125' style='margin-top:10px'><div style='margin-top:10px'>${B('hs',undefined,'Kaydet','p')}</div>`+(S.hv.length?`<div class='line t'><span>Son değerler</span><span>${S.hv.slice(-5).map(e).join(' · ')}</span></div>`:''):''))}
-function plan(){const D=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],v=V[S.vis],st=S.pl,n=visits(),c=cost(),L=x=>x<1?'30 dk kontrol':x+' saat';let h=`<div class='card'><h2>Ziyaret planı</h2><p class='sub'>${v.n} · ${v.t}. Sıklığı ve süreyi onunla konuşarak değiştirebilirsin.</p><div class='seg' style='margin-top:12px'><button class='${S.daily?'':'on'}' data-a='dl' data-v='0'>Ayda belirli sayıda</button><button class='${S.daily?'on':''}' data-a='dl' data-v='1'>Her gün</button></div>`;h+=S.daily?`<p class='sub' style='margin-top:12px'>Her gün 1 ziyaret, ayda 30. Süreyi kendin seç: sadece kontrol ya da daha uzun.</p>`:`<div class='row' style='margin:14px 0 10px'><b>Ayda kaç ziyaret?</b><div class='who'><button class='btn out sm' data-a='vc' data-v='-1' aria-label='Azalt'>−</button><b style='font-size:22px;min-width:30px;text-align:center'>${n}</b><button class='btn out sm' data-a='vc' data-v='1' aria-label='Artır'>+</button></div></div><div class='seg' style='flex-wrap:wrap;gap:4px'>${D.map((d,i)=>`<button class='${S.days.indexOf(i)>=0?'on':''}' data-a='dy' data-v='${i}' style='flex:none;padding:8px 11px'>${d}</button>`).join('')}</div>`;h+=`<p style='margin:14px 0 6px;font-weight:700'>Ziyaret süresi</p><div class='seg' style='flex-wrap:wrap;gap:4px'>${[0.5,1,2,3,4].map(x=>`<button class='${S.hr==x?'on':''}' data-a='hr' data-v='${x}' style='flex:none;padding:8px 11px'>${x<1?'30 dk':x+' sa'}</button>`).join('')}</div><p class='sub' style='margin-top:8px'>${S.hr<1?'Sadece kısa kontrol. ':''}Aylık yaklaşık ${tl(c.v+c.f)}</p>`;if(st=='w')h+=`<div class='alert g'>Teklif gönderildi, ${v.n} yanıtlıyor…</div>`;else if(st=='ok')h+=`<div class='alert g'>✓ ${v.n} planı kabul etti: ${S.daily?'her gün':'ayda '+n+' ziyaret, '+(S.days.length?S.days.map(i=>D[i]).join(', '):'günler birlikte belirlenecek')}, ${L(S.hr)}.</div><div style='margin-top:10px'><button class='btn out' data-a='pr'>Planı yeniden düzenle</button></div>`;else if(st=='ctr')h+=`<div class='alert'>${v.n}: “${S.cn.txt}”</div><div class='row' style='margin-top:10px'><button class='btn sm' data-a='pa'>Kabul et</button><button class='btn sm out' data-a='pr'>Başka teklif</button></div>`;else h+=`<label>Ziyaretçiye mesaj (isteğe bağlı)</label><input type='text' id='pm' placeholder='Örn: Pazar günleri annem evde olmuyor'><div style='margin-top:12px'><button class='btn' data-a='ps'>Ziyaretçiye teklif gönder</button></div>`;return h+'</div>'}
-function plan0(){var D=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],v=V[S.vis],st=S.pl,n=visits(),c=cost();
- var h='<div class="card"><h2>Ziyaret planı</h2><p class="sub">'+v.n+' · '+v.t+'. Sayıyı ve günleri onunla konuşarak değiştirebilirsin.</p><div class="row" style="margin:14px 0 10px"><b>Ayda kaç ziyaret?</b><div class="who"><button class="btn out sm" data-a="vc" data-v="-1" aria-label="Azalt">−</button><b style="font-size:22px;min-width:30px;text-align:center">'+n+'</b><button class="btn out sm" data-a="vc" data-v="1" aria-label="Artır">+</button></div></div><div class="seg" style="flex-wrap:wrap;gap:4px">'+D.map(function(d,i){return '<button class="'+(S.days.indexOf(i)>=0?"on":"")+'" data-a="dy" data-v="'+i+'" style="flex:none;padding:8px 11px">'+d+'</button>'}).join("")+'</div><p class="sub" style="margin-top:8px">Aylık yaklaşık '+tl(c.v+c.f)+'</p>';
- if(st=="w")h+='<div class="alert g">Teklif gönderildi, '+v.n+' yanıtlıyor…</div>';
- else if(st=="ok")h+='<div class="alert g">✓ '+v.n+' planı kabul etti: ayda '+n+' ziyaret, '+(S.days.length?S.days.map(function(i){return D[i]}).join(", "):"günler birlikte belirlenecek")+'.</div><div style="margin-top:10px"><button class="btn out" data-a="pr">Planı yeniden düzenle</button></div>';
- else if(st=="ctr")h+='<div class="alert">'+v.n+': “Ayda en fazla 8 ziyaret yapabilirim, 8 olur mu?”</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="pa">Kabul et (8)</button><button class="btn sm out" data-a="pr">Başka teklif</button></div>';
- else h+='<label>Ziyaretçiye mesaj (isteğe bağlı)</label><input type="text" id="pm" placeholder="Örn: Pazar günleri annem evde olmuyor"><div style="margin-top:12px"><button class="btn" data-a="ps">Ziyaretçiye teklif gönder</button></div>';
- return h+'</div>'}
-function huzur(){if(S.sus)return "Bildirimin inceleniyor, yanındayız.";if(S.vis===null)return "Ona göz kulak olacak güvenilir birini birlikte bulalım.";if(S.io&&!S.io.b)return "Şu an ziyaretçisi yanında 💛";return V[S.vis].n+" onunla ilgileniyor. Son ziyaret: bu hafta Salı, her şey yolunda."}
-function hm(t){return new Date(t).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}
-function sus(){return S.sus?'<div class="alert">Ziyaretçi askıya alındı, yeni ziyaret alamaz. Bildirimin inceleniyor.</div>':'<div style="margin-top:14px"><button class="btn danger" data-a="olay">⚠️ Sorun bildir</button></div>'}
-function trk(){var o=S.io,h='<div class="card"><h2>Ziyaret takibi</h2><p class="sub">Ziyaretçi eve girerken ve çıkarken uygulamadan giriş-çıkış yapar. Saat ve konum sana görünür. Normal ziyaret yaklaşık 2 saat sürer, çok kısa ya da uzun olursa sana bildirim gider.</p>';
- if(o)h+='<div class="line"><span>Giriş</span><b>'+hm(o.a)+' · konum eşleşti</b></div>';
- if(o&&o.b)h+='<div class="line"><span>Çıkış</span><b>'+hm(o.b)+'</b></div>';
- return h+'<div style="margin-top:10px"><button class="btn out" data-a="io">'+(!o?"Ziyaretçi olarak giriş yap (örnek)":!o.b?"Ziyaretçi olarak çıkış yap (örnek)":"Sıfırla")+'</button></div></div>'}
-function chk(){var L=["Ziyaretçiyle görüntülü ya da bir yakınla tanışma yapıldı","Nakit ve değerli eşya kilitli yerde","Ziyaretçiye anahtar verilmedi, kapıyı ebeveyn açıyor","Acil numaralar buzdolabında"],n=S.ck.reduce(function(a,b){return a+b},0),h='<div class="card"><div class="row"><h2>İlk ziyaret listesi</h2><span class="st '+(n==4?"ok":"wait")+'">'+n+'/4</span></div><div class="bar"><i style="width:'+n*25+'%"></i></div>';
- L.forEach(function(t,i){h+='<button class="ckb" data-a="ck" data-v="'+i+'"><span>'+(S.ck[i]?"✅":"⬜")+'</span><span>'+t+'</span></button>'});return h+'</div>'}
-function olay(){var T=["Eşya kayboldu","Ziyaretçi gelmedi ya da çok geç geldi","Ziyaretçi uygunsuz davrandı","Ebeveynim kötü hissetti"],h='<div class="card"><h2>Sorun bildir</h2><div class="alert">Acil tehlike varsa önce 112’yi ara.</div><p class="sub" style="margin-top:10px">Ne oldu?</p>';
- T.forEach(function(t){h+='<button class="big'+(S.ev==t?" on":"")+'" data-a="evt" data-v="'+t+'"><b>'+t+'</b></button>'});
- return h+'<label>Kısaca anlat (isteğe bağlı)</label><input type="text" id="ed" placeholder="Ne zaman, ne eksik">'+(S.err?'<p class="err">'+S.err+'</p>':'')+'<div style="margin-top:14px"><button class="btn" data-a="evs">Bildirimi gönder</button></div><div style="margin-top:8px"><button class="btn out" data-a="tab" data-v="akis">Vazgeç</button></div></div>'}
-function olayd(){return '<div class="card"><h2>Bildirimin alındı</h2><div class="alert g">✓ Ziyaretçi askıya alındı: yeni ziyaret alamaz.</div><p style="margin-top:10px">Giriş-çıkış saatlerini ve fotoğraf raporlarını saklıyoruz. Hırsızlık ya da şiddet şüphesi varsa polise suç duyurusunda bulun. Resmî talep gelirse kayıtları paylaşırız.</p><p class="sub" style="margin-top:8px">Ekibimiz seninle iletişime geçer.</p><div style="margin-top:14px"><button class="btn" data-a="tab" data-v="akis">Akışa dön</button></div></div>'}
-function ode(){
- if(S.vis===null)return '<div class="alert">Ödeme, ziyaretçi seçildikten sonra başlar.</div>';
- var c=cost(),T=c.v+c.f,L={ok:["Ödendi","ok"],wait:["Bekliyor","wait"],late:["Gecikti","late"]};
- var h='<div class="card"><h2>Ödeme nasıl işler?</h2><p class="sub">Aile ödemeyi Yanında’ya yapar. Ziyaretçiye para, ziyaret raporu onaylandıktan sonra aktarılır. Taraflar birbirine nakit ödemez.</p><div style="margin-top:10px"><div class="line"><span>'+V[S.vis].n+' ('+visits()+' ziyaret)</span><b>'+tl(c.v)+'</b></div><div class="line"><span>Yanında payı (%25)</span><b>'+tl(c.f)+'</b></div><div class="line t"><span>Aylık toplam</span><span>'+tl(T)+'</span></div></div></div><div class="card"><h2>Bu ay kim ne durumda</h2>';
- S.sibs.forEach(function(s,i){var l=L[s.paid];h+='<div class="sib"><div class="row"><div class="who"><div class="av">'+s.n[0]+'</div><div><b>'+s.n+'</b><div class="st '+l[1]+'">'+l[0]+'</div></div></div><div style="text-align:right"><div class="amt">'+tl(Math.round(T*s.pct/100))+'</div>'+(s.paid=="ok"?'':'<button class="btn sm out" data-a="pay" data-v="'+i+'" style="margin-top:4px;padding:5px 12px">Ödendi say</button>')+'</div></div></div>'});
- h+='</div>';
- if(S.sibs.some(function(s){return s.paid=="late"}))h+='<div class="alert">Geciken ödeme var. 7 gün ek süre tanınır, sonra hizmet duraklar ve aileyi kuran kişiye bildirim gider.</div>';
- return h}
-document.addEventListener("click",function(e){
- var b=e.target.closest("[data-a]");if(!b||b.type=="checkbox")return;var a=b.dataset.a,v=b.dataset.v;S.err="";
- if(a=="go"){S.step=v}
- else if(a=="sf"){var f=[g("f1"),g("f2"),g("f3"),g("f4")];if(f.some(function(x){return!x})){S.err="Tüm alanları doldur.";}else if(f[1].replace(/\D/g,"").length<10){S.err="Geçerli bir telefon numarası gir."}else{S.fam={city:f[3],phone:f[1]};S.ph=f[1];S.sibs[0].n=f[0]+" (sen)";S.step="sms";S.nx="app";S.code=String(1000+Math.floor(Math.random()*9000));S.cerr="";S.tab="bul"}}
- else if(a=="sv"){var h=+g("v3");if(!g("v1")||!g("v2")||!h||g("v5").replace(/\D/g,"").length<10){S.err="Ad, şehir, geçerli telefon ve saatlik ücret gerekli."}else{var bd=[];if($("c1").checked)bd.push("Kimlik");if($("c2").checked)bd.push("Sabıka kaydı");if($("c3").checked)bd.push("Referans");S.me={n:g("v1"),city:g("v2"),h:h,t:$("v4").value,b:bd};S.ph=g("v5");S.step="sms";S.nx="vdone";S.code=String(1000+Math.floor(Math.random()*9000));S.cerr=""}}
- else if(a=="tab")S.tab=v;
- else if(a=="ask"){if(S.sm!=2){S.cat='Doğrulama';S.tab='daha';S.gt=1;render();return}S.asked[v]="w";render();setTimeout(function(){S.asked[v]="ok";render()},1500);return}
- else if(a=="pick"){S.vis=+v;S.tab="aile"}
- else if(a=="pk"){S.pk=+v;S.vc=0;S.pl="";S.daily=false}
- else if(a=="m"){S.mode=v;if(v=="esit")eq()}
- else if(a=="add"){var n=g("inv");if(!n)return;S.sibs.push({n:n,pct:0,paid:"wait"});eq();S.mode="esit"}
- else if(a=="note")S.note=g("nt");
- else if(a=="vc"){var n=visits()+(+v);if(n>=1&&n<=12){S.vc=n;S.pl=""}}
- else if(a=="dy"){var i=+v,k=S.days.indexOf(i);if(k>=0)S.days.splice(k,1);else S.days.push(i);S.pl=""}
- else if(a=="ps"){S.pm=g("pm");S.pl="w";render();setTimeout(function(){S.cn=null;if(S.daily&&S.hr>1)S.cn={vc:30,hr:1,txt:'Her gün en fazla 1 saat yapabilirim, olur mu?'};else if(!S.daily&&visits()>8)S.cn={vc:8,hr:S.hr,txt:'Ayda en fazla 8 ziyaret yapabilirim, 8 olur mu?'};S.pl=S.cn?"ctr":"ok";render()},1500);return}
- else if(a=="pa"){if(S.cn){S.hr=S.cn.hr;if(S.cn.vc==30)S.daily=true;else{S.daily=false;S.vc=S.cn.vc}}S.pl="ok"}
- else if(a=='dl'){S.daily=v=='1';S.pl=''}
- else if(a=='hr'){S.hr=+v;S.pl=''}
- else if(a=='smo'){if(g('sc')===S.code){S.sm=2;S.cerr='';S.step=S.nx;if(S.nx=='app')S.tab='bul'}else S.cerr='Kod yanlış, tekrar dene.'}
- else if(a=='smn'){S.code=String(1000+Math.floor(Math.random()*9000));S.cerr=''}
- else if(a=='rs'){try{localStorage.removeItem(LS)}catch(e){}if(DBR)DBR.delete().catch(function(){});unpack(INIT);S.step='welcome';S.menu=false;S.sm=0}
- else if(a=='mn')S.menu=!S.menu;
- else if(a=='mx')S.menu=false;
- else if(a=='cat'){S.cat=v;S.tab='daha';S.menu=false}
- else if(a=='smg'){var pn=g('sp');if(pn.replace(/\D/g,'').length<10){S.cerr='Geçerli bir telefon numarası gir.'}else{S.fam.phone=pn;S.sm=1;S.code=String(1000+Math.floor(Math.random()*9000));S.cerr=''}}
- else if(a=='smv'){if(g('sc')===S.code){S.sm=2;S.cerr='';S.gt=0}else S.cerr='Kod yanlış, tekrar dene.'}
- else if(a=='smr'){S.sm=0;S.code=''}
- else if(a=='skb'){if(g('bc').length<6){S.skerr='Barkod numarasını gir.'}else{S.skerr='';S.sk=1;render();setTimeout(function(){S.sk=2;render()},1500);return}}
- else if(a=='skr')S.rq=1;
- else if(a=='kmd')S.kd=S.kd?0:1;
- else if(a=='em')S.em=S.em?0:1;
- else if(a=='ok')S.ok=S.ok?0:Date.now();
- else if(a=='rt')S.rt=+v;
- else if(a=='nts'){var x1=g('nn');if(x1)S.nt.push(x1)}
- else if(a=='gd'){var j1=S.gd.indexOf(+v);if(j1>=0)S.gd.splice(j1,1);else S.gd.push(+v)}
- else if(a=='ms'){var m1=g('mm');if(m1)S.msg.push(m1)}
- else if(a=='ex'){var q1=S.ex.indexOf(+v);if(q1>=0)S.ex.splice(q1,1);else S.ex.push(+v)}
- else if(a=='rf')S.rf=1;
- else if(a=='ab')S.ab=!S.ab;
- else if(a=='bk')S.bk=!S.bk;
- else if(a=='hc')S.hc=!S.hc;
- else if(a=='hs'){var z1=g('hh');if(z1)S.hv.push(z1)}
- else if(a=="pr")S.pl="";
- else if(a=="io"){var o=S.io;if(!o)S.io={a:Date.now()};else if(!o.b)o.b=Date.now();else S.io=null}
- else if(a=="ck")S.ck[+v]=S.ck[+v]?0:1;
- else if(a=="olay"){S.tab="olay";S.ev=""}
- else if(a=="evt")S.ev=v;
- else if(a=="evs"){if(!S.ev)S.err="Ne olduğunu seç.";else{S.sus=true;S.tab="olayd"}}
- else if(a=="pay")S.sibs[+v].paid="ok";
- render()});
-document.addEventListener("change",function(e){if(e.target.dataset.a=="only"){S.only=e.target.checked;render()}});
-document.addEventListener("input",function(e){var r=e.target.dataset.r;if(r!==undefined){S.sibs[+r].pct=+e.target.value;var k=r;render();var n=document.querySelector('[data-r="'+k+'"]');if(n)n.focus()}});
-var KEYS=['step','tab','fam','vis','asked','only','pk','mode','sibs','note','me','vc','days','pl','pm','daily','hr','nx','ph','cat','sm','sk','rq','kd','em','ok','rt','nt','gd','msg','ex','rf','ab','bk','hc','hv','io','ck','sus','ev'],DBR=null,TM=null,LS='yaninda_state_v1';
-function pack(){var o={};KEYS.forEach(function(k){o[k]=S[k]});return JSON.stringify(o)}
-var INIT=pack();
-function unpack(t){try{var o=JSON.parse(t);KEYS.forEach(function(k){if(o[k]!==undefined)S[k]=o[k]});if(S.pl=='w')S.pl='';if(S.step=='sms')S.step=S.nx=='vdone'?'kv':'kf';for(var q in S.asked)if(S.asked[q]=='w')delete S.asked[q];return true}catch(e){return false}}
-function save(){clearTimeout(TM);TM=setTimeout(function(){var p=pack();try{localStorage.setItem(LS,p)}catch(e){}if(DBR)DBR.set({s:p}).catch(function(){})},600)}
-var _r=render;render=function(){_r();save()};
-(async function(){var t=null;try{var user=await claude.use('user'),db=await claude.use('db');if(user&&db){var id=await user.id();if(id){DBR=db.doc('data/users/'+id+'/state');var sn=await DBR.get();if(sn.exists)t=sn.data().s}}}catch(e){DBR=null}
-if(!t){try{t=localStorage.getItem(LS)}catch(e){}}
-if(t&&unpack(t))_r()})();
-render();
+function draw(){
+ let h=`<div class='top'><img src='icon-192.png' alt=''><div><b>Yanında</b><span>${SES?esc(SES.email):'Şehir dışındaki ebeveynine göz kulak'}</span></div>${SES?`<button class='lk' data-a='cik'>Çıkış</button>`:''}</div>`;
+ if(S.err)h+=`<div class='err'>${esc(S.err)}</div>`;
+ if(S.msg)h+=`<div class='ok'>${esc(S.msg)}</div>`;
+ const v=S.view;
+ h+=v=='auth'?vAuth():v=='onb'?vOnb():v=='family'?vFam():v=='visitor'?vVis():`<div class='card'>Yükleniyor…</div>`;
+ if(v=='family'||v=='visitor'){const T=v=='family'?[['bul','🔎','Ziyaretçi bul'],['talep','📋','Taleplerim']]:[['gelen','📥','Gelen talepler'],['ziyaret','🏠','Ziyaretlerim']];
+  h+=`<nav><div>${T.map(t=>`<button class='${S.tab==t[0]?'on':''}' data-a='tab' data-v='${t[0]}'><i>${t[1]}</i>${t[2]}</button>`).join('')}</div></nav>`}
+ $('#app').innerHTML=h}
+const g=id=>(($('#'+id)||{}).value||'').trim();
+const H={
+ mod:v=>{S.mode=v},rol:v=>{S.role=v},
+ async tab(v){S.tab=v;await load()},
+ async auth(){const em=g('em'),pw=($('#pw')||{}).value||'';if(!em||pw.length<6)throw new Error('E-posta ve en az 6 karakterli şifre gir.');
+  if(S.mode=='giris')setSess(await raw('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false));
+  else{const j=await raw('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:em,password:pw})},false);if(j&&j.access_token)setSess(j);else throw new Error('Onay linki e-postana gönderildi. Onayla, sonra giriş yap.')}
+  S.tab=null;await load()},
+ async onb(){const role=S.role,n=g('n'),p=g('p'),c=g('c');if(!n||!p||!c)throw new Error('Tüm alanları doldur.');
+  if(role=='family'&&(!g('pn')||!g('pc')))throw new Error('Ebeveyn bilgilerini doldur.');
+  if(role=='visitor'&&!(+g('r')>0))throw new Error('Saatlik ücret gir.');
+  await post('profiles',{id:SES.uid,role,full_name:n,phone:p,city:c});
+  if(role=='family'){const fid=crypto.randomUUID();await post('families',{id:fid,parent_name:g('pn'),city:g('pc'),created_by:SES.uid});await post('family_members',{family_id:fid,user_id:SES.uid,share_pct:100})}
+  else await post('visitor_profiles',{user_id:SES.uid,bio:g('b')||null,hourly_rate:+g('r'),availability:g('av')});
+  S.tab=null;await load()},
+ async ask(v){await post('assignments',{family_id:S.fam.family_id,visitor_id:v});S.msg='Talep gönderildi.';await load()},
+ async kab(v){await api('rpc/respond_assignment',Object.assign({method:'POST',body:JSON.stringify({aid:v,accept:true})},MIN));S.msg='Talebi kabul ettin.';await load()},
+ async red(v){await api('rpc/respond_assignment',Object.assign({method:'POST',body:JSON.stringify({aid:v,accept:false})},MIN));await load()},
+ async giris(v){await post('visits',{assignment_id:v,check_in_at:new Date().toISOString()});await load()},
+ async cikis(v){await api('visits?id=eq.'+v,Object.assign({method:'PATCH',body:JSON.stringify({check_out_at:new Date().toISOString(),report_text:g('rp')||null})},MIN));S.msg='Rapor gönderildi.';await load()},
+ cik(){saveS(null);Object.assign(S,{view:'auth',me:null,fam:null,asg:[],visits:[],dir:[],tab:null,role:null})}
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||!H[b.dataset.a])return;
+ S.err='';S.msg='';b.disabled=true;
+ try{await H[b.dataset.a](b.dataset.v)}catch(er){S.err=er.message}
+ draw()});
+load();
 </script></body></html>
