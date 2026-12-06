@@ -44,7 +44,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <main id="app"></main>
 <script>
 const URL_='https://jhedhfodsmawgadmeccm.supabase.co',KEY='sb_publishable_0G0DYskGZZKV008eKBsULg_N4li9Umj';
-const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const dt=x=>x?new Date(x).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 const LBL={requested:'Yanıt bekliyor',accepted:'Kabul etti',declined:'Reddetti',ended:'Bitti',suspended:'Askıya alındı'};
 const TR={'Invalid login credentials':'E-posta ya da şifre yanlış.','User already registered':'Bu e-posta zaten kayıtlı, giriş yap.','Email not confirmed':'E-postanı onaylaman gerekiyor.','Email rate limit exceeded':'Çok fazla deneme, biraz bekle.'};
@@ -64,7 +64,7 @@ async function refresh(){if(!SES||SES.expires_at-Date.now()/1000>60)return;
 const api=async(p,o={})=>{await refresh();return raw('/rest/v1/'+p,Object.assign({},o,{headers:Object.assign({Prefer:'return=representation'},o.headers||{})}))};
 const MIN={headers:{Prefer:'return=minimal'}};
 const post=(t,b)=>api(t,Object.assign({method:'POST',body:JSON.stringify(b)},MIN));
-const S={view:'load',mode:'giris',role:null,tab:null,err:'',msg:'',me:null,fam:null,dir:[],asg:[],visits:[]};
+const S={view:'load',mode:'giris',role:null,tab:null,err:'',msg:'',me:null,fam:null,dir:[],asg:[],visits:[],pe:{},srv:null,srvErr:'',inc:null};
 async function load(){
  if(!SES){S.view='auth';return draw()}
  try{
@@ -80,7 +80,7 @@ async function load(){
   S.visits=ids.length?await api('visits?assignment_id=in.('+ids.join(',')+')&select=*&order=created_at.desc'):[];
  }catch(e){S.err=e.message;if(!SES){S.view='auth'}}
  draw()}
-const vAuth=()=>`<div class='card'><div class='seg'><button class='${S.mode=='giris'?'on':''}' data-a='mod' data-v='giris'>Giriş yap</button><button class='${S.mode=='kayit'?'on':''}' data-a='mod' data-v='kayit'>Hesap aç</button></div><label>E-posta</label><input id='em' type='email' autocomplete='email'><label>Şifre (en az 6 karakter)</label><input id='pw' type='password' autocomplete='${S.mode=='giris'?'current-password':'new-password'}'><div style='margin-top:16px'><button class='btn' data-a='auth'>${S.mode=='giris'?'Giriş yap':'Hesap aç'}</button></div><p class='sub' style='margin-top:12px'>Şimdilik e-posta ile giriş var. Telefonla SMS girişi sonra eklenecek.</p></div>`;
+const vAuth=()=>`<div class='card'><div class='seg'><button class='${S.mode=='giris'?'on':''}' data-a='mod' data-v='giris'>Giriş yap</button><button class='${S.mode=='kayit'?'on':''}' data-a='mod' data-v='kayit'>Hesap aç</button></div><label>E-posta</label><input id='em' type='email' autocomplete='email'><label>Şifre (en az 6 karakter)</label><input id='pw' type='password' autocomplete='${S.mode=='giris'?'current-password':'new-password'}'><div style='margin-top:16px'><button class='btn' data-a='auth'>${S.mode=='giris'?'Giriş yap':'Hesap aç'}</button></div>${srvLine()}<p class='sub' style='margin-top:12px'>Şimdilik e-posta ile giriş var. Telefonla SMS girişi sonra eklenecek.</p></div>`;
 const vOnb=()=>`<div class='card'><h2>Seni tanıyalım</h2><div class='seg'><button class='${S.role=='family'?'on':''}' data-a='rol' data-v='family'>Aileyim</button><button class='${S.role=='visitor'?'on':''}' data-a='rol' data-v='visitor'>Ziyaretçiyim</button></div>${S.role?`<label>Adın soyadın</label><input id='n'><label>Telefon</label><input id='p' type='tel' placeholder='05xx xxx xx xx'><label>Yaşadığın şehir</label><input id='c'>`+(S.role=='family'?`<label>Ebeveynin adı</label><input id='pn' placeholder='Fatma Hanım'><label>Ebeveynin yaşadığı şehir</label><input id='pc'>`:`<label>Saatlik ücret (TL)</label><input id='r' type='number' inputmode='numeric'><label>Ne zaman müsaitsin?</label><select id='av'><option>Hafta içi sabah</option><option>Hafta içi öğleden sonra</option><option>Hafta sonu</option></select><label>Kendini kısaca tanıt</label><input id='b'>`)+`<div style='margin-top:16px'><button class='btn' data-a='onb'>Kaydet ve devam et</button></div>`:`<p class='sub' style='margin-top:12px'>Önce rolünü seç.</p>`}</div>`;
 const nm=id=>esc((S.dir.find(d=>d.user_id==id)||{}).display_name||'Ziyaretçi');
 const vl=aid=>S.visits.filter(x=>x.assignment_id==aid).map(x=>`<div class='ln'>${dt(x.check_in_at)} → ${x.check_out_at?dt(x.check_out_at):'devam ediyor'}${x.report_text?`<div class='sub'>${esc(x.report_text)}</div>`:''}</div>`).join('')||`<p class='sub'>Henüz ziyaret yok.</p>`;
@@ -90,7 +90,7 @@ function vFam(){
  let h=`<div class='hero'><div class='hi'>${pn} bugün nasıl?</div><div class='hs'>${S.asg.some(a=>a.status=='accepted')?'Ziyaretçin yanında, raporlar Taleplerim sekmesinde.':'Ona göz kulak olacak birini birlikte bulalım.'}</div></div>`;
  if(S.tab=='bul')h+=S.dir.length?S.dir.map(d=>{const a=S.asg.find(x=>x.visitor_id==d.user_id&&x.status!='declined');
   return `<div class='card'><div class='row'><b>${esc(d.display_name)}</b><b>${d.hourly_rate} TL/sa</b></div><div class='sub'>${esc(d.city||'')} · ${esc(d.availability||'')}</div>${d.bio?`<p>${esc(d.bio)}</p>`:''}<div>${d.id_verified?`<span class='bd g'>✓ Kimlik</span>`:''}${d.record_verified?`<span class='bd g'>✓ Sabıka kaydı</span>`:`<span class='bd w'>Sabıka kaydı doğrulanmadı</span>`}</div><div style='margin-top:12px'>${a?`<div class='ok'>Talep: ${LBL[a.status]}</div>`:`<button class='btn' data-a='ask' data-v='${d.user_id}'>Talep gönder</button>`}</div></div>`}).join(''):`<div class='card'>Henüz kayıtlı ziyaretçi yok.</div>`;
- else h+=S.asg.length?S.asg.map(a=>`<div class='card'><div class='row'><b>${nm(a.visitor_id)}</b><span class='sub'>${LBL[a.status]}</span></div>${a.status=='accepted'?vl(a.id):''}</div>`).join(''):`<div class='card'>Henüz talebin yok.</div>`;
+ else h+=reqs();
  return h}
 function vVis(){
  let h=`<div class='hero'><div class='hi'>Merhaba ${esc((S.me.full_name||'').split(' ')[0])}</div><div class='hs'>${S.asg.filter(a=>a.status=='requested').length} bekleyen talep var.</div></div>`;
@@ -108,11 +108,26 @@ function draw(){
  const v=S.view;
  h+=v=='auth'?vAuth():v=='onb'?vOnb():v=='family'?vFam():v=='visitor'?vVis():`<div class='card'>Yükleniyor…</div>`;
  if(v=='family'||v=='visitor'){const T=v=='family'?[['bul','🔎','Ziyaretçi bul'],['talep','📋','Taleplerim']]:[['gelen','📥','Gelen talepler'],['ziyaret','🏠','Ziyaretlerim']];
+  h+=`<p class='sub' style='text-align:center;margin-top:18px'><a href='prototip.html' style='color:var(--main)'>Örnek ekranlar (kardeş payı, ödeme, doğrulama)</a></p>`;
   h+=`<nav><div>${T.map(t=>`<button class='${S.tab==t[0]?'on':''}' data-a='tab' data-v='${t[0]}'><i>${t[1]}</i>${t[2]}</button>`).join('')}</div></nav>`}
  $('#app').innerHTML=h}
+const PE=i=>{const a=S.asg.find(x=>x.id==i);return S.pe[i]||(S.pe[i]={d:a.daily,v:a.visits_per_month,h:+a.hours})};
+const srvLine=()=>S.srv===null?`<p class='sub'>Sunucu kontrol ediliyor…</p>`:S.srv===false?`<div class='err'>Sunucuya bağlanılamadı: ${esc(S.srvErr)}</div>`:S.srv.disable_signup?`<div class='err'>Yeni kayıt Supabase’de kapalı.</div>`:S.srv.mailer_autoconfirm===false?`<div class='err'>Sunucuya bağlandı ama e-posta onayı AÇIK. Supabase’de kapatmazsan hesap açınca e-postadaki linke tıklaman gerekir.</div>`:`<div class='ok'>Sunucuya bağlandı ✓</div>`;
+function checkSrv(){raw('/auth/v1/settings',{},false).then(j=>{S.srv=j;draw()}).catch(e=>{S.srv=false;S.srvErr=e.message;draw()})}
+const incForm=a=>`<div style='margin-top:12px'><div class='err'>Acil tehlike varsa önce 112’yi ara.</div><label>Ne oldu?</label><select id='ik'><option>Eşya kayboldu</option><option>Ziyaretçi gelmedi ya da çok geç geldi</option><option>Ziyaretçi uygunsuz davrandı</option><option>Ebeveynim kötü hissetti</option></select><label>Kısaca anlat</label><input id='id'><div style='margin-top:12px'><button class='btn' data-a='incs' data-v='${a.id}'>Bildirimi gönder</button></div></div>`;
+function reqs(){if(!S.asg.length)return `<div class='card'>Henüz talebin yok.</div>`;
+ return S.asg.filter(a=>a.status!='declined').map(a=>{const d=S.dir.find(x=>x.user_id==a.visitor_id)||{},e=PE(a.id),n=e.d?30:e.v,tot=Math.round((d.hourly_rate||0)*e.h*n*1.25);
+ return `<div class='card'><div class='row'><b>${nm(a.visitor_id)}</b><span class='sub'>${LBL[a.status]}</span></div><div class='seg' style='margin-top:12px'><button class='${e.d?'':'on'}' data-a='pd' data-v='${a.id}|0'>Ayda belirli sayıda</button><button class='${e.d?'on':''}' data-a='pd' data-v='${a.id}|1'>Her gün</button></div>${e.d?`<p class='sub' style='margin-top:10px'>Her gün 1 ziyaret, ayda 30.</p>`:`<div class='row' style='margin:12px 0'><b>Ayda kaç ziyaret?</b><div class='row'><button class='btn out' style='width:44px;padding:8px' data-a='pv' data-v='${a.id}|-1'>−</button><b style='min-width:36px;text-align:center'>${e.v}</b><button class='btn out' style='width:44px;padding:8px' data-a='pv' data-v='${a.id}|1'>+</button></div></div>`}<p style='margin:10px 0 6px;font-weight:700'>Ziyaret süresi</p><div class='seg' style='gap:4px;flex-wrap:wrap'>${[0.5,1,2,3,4].map(x=>`<button class='${e.h==x?'on':''}' data-a='ph' data-v='${a.id}|${x}'>${x<1?'30 dk':x+' sa'}</button>`).join('')}</div><p style='margin-top:12px'><b>Aylık yaklaşık ${tot.toLocaleString('tr-TR')} TL</b> <span class='sub'>(ziyaretçi + %25 Yanında payı, tahmini)</span></p><div style='margin-top:10px'><button class='btn' data-a='psv' data-v='${a.id}'>Planı kaydet</button></div>${a.status=='accepted'?`<p class='sub' style='margin-top:10px'>Planı değiştirirsen ziyaretçinin yeniden onaylaması gerekir.</p>${vl(a.id)}<div style='margin-top:10px'><button class='btn out' data-a='inc' data-v='${a.id}'>⚠️ Sorun bildir</button></div>`:''}${S.inc==a.id?incForm(a):''}</div>`}).join('')}
 const g=id=>(($('#'+id)||{}).value||'').trim();
 const H={
- mod:v=>{S.mode=v},rol:v=>{S.role=v},
+ mod:v=>{S.mode=v},
+ pd(v){const[i,x]=v.split('|');PE(i).d=x=='1'},
+ pv(v){const[i,x]=v.split('|'),e=PE(i);e.v=Math.min(30,Math.max(1,e.v+ +x))},
+ ph(v){const[i,x]=v.split('|');PE(i).h=+x},
+ async psv(v){const e=PE(v);await api('assignments?id=eq.'+v,Object.assign({method:'PATCH',body:JSON.stringify({daily:e.d,visits_per_month:e.d?30:e.v,hours:e.h,status:'requested'})},MIN));delete S.pe[v];S.msg='Plan kaydedildi, ziyaretçinin onayına gönderildi.';await load()},
+ inc(v){S.inc=S.inc==v?null:v},
+ async incs(v){const a=S.asg.find(x=>x.id==v);await post('incidents',{family_id:a.family_id,reporter_id:SES.uid,kind:g('ik'),details:g('id')||null});S.inc=null;S.msg='Bildirimin kaydedildi.'},
+ rol:v=>{S.role=v},
  async tab(v){S.tab=v;await load()},
  async auth(){const em=g('em'),pw=($('#pw')||{}).value||'';if(!em||pw.length<6)throw new Error('E-posta ve en az 6 karakterli şifre gir.');
   if(S.mode=='giris')setSess(await raw('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false));
@@ -133,8 +148,10 @@ const H={
  cik(){saveS(null);Object.assign(S,{view:'auth',me:null,fam:null,asg:[],visits:[],dir:[],tab:null,role:null})}
 };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||!H[b.dataset.a])return;
- S.err='';S.msg='';b.disabled=true;
+ S.err='';S.msg='';b.disabled=true;if(b.dataset.a=='auth'||b.dataset.a=='onb')b.textContent='Bekleyin…';
  try{await H[b.dataset.a](b.dataset.v)}catch(er){S.err=er.message}
  draw()});
-load();
+window.addEventListener('error',e=>{S.err='Hata: '+e.message;try{draw()}catch(x){}});
+window.addEventListener('unhandledrejection',e=>{S.err='Hata: '+((e.reason&&e.reason.message)||e.reason);try{draw()}catch(x){}});
+checkSrv();load();
 </script></body></html>
